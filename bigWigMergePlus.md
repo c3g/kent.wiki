@@ -14,11 +14,6 @@ Go to the [releases](https://github.com/c3g/kent/releases) page and grab the lat
 
 I'd like to note that one must exert caution when choosing files to merge. One must be aware that a bigWig files only contains the signal for an experience, but no metadata about the possible output range that can be produced by the experience.
 
-Par exemple, prennons l'expérience A qui peut produire des résultats de 0-100, et qui produit un bigWig A avec des résultats allant de 0-60.
-Puis l'expérience B qui peut produire des résultats allant de 0-50, et qui produit un bigWig B avec des résultats sur tout le co-domaine, soit 0-50.
-Si on tente de combiner les bigWig A et B, bigWigMergePlus ne connait pas les ranges originaux, tout ce qu'on voit c'est un bigWig allant de 0-60, et un autre allant de 0-50. On peut donc essayer de les combiner en les pondérant par rapport à leur maximum respectifs (60 et 50) mais c'est de toute évidence incorrect, il faudrait les pondérer par rapport au maximum de leur expérience respectives (100 et 50).
-Dans l'état actuel des choses, il faut donc de préférence des expériences ayant un même output range.
-
 For example, take experience A that can produce results from 0-100, and that produces an actual bigWig A with results from 0-60. Then, take experience B that can produce results from 0-50, and that produces an actual bigWig B with results on the full output range, 0-50.
 If we try to merge bigWigs A and B, `bigWigMergePlus` doesn't know the original ranges; all it sees is a bigWig going from 0-60 and another one going from 0-50. If we try to combine them by weighting them according to their maximal values (60 and 50), we'd be making a mistake; we'd need to weight them according to their experiences' maximal values (100 and 50). Therefore, it's better that bigWigs are produced from experiences with the same output range.
 
